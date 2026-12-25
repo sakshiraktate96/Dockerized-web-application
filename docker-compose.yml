@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: compose-web
+    ports:
+      - "8081:80"
+    networks:
+      - compose-network
+    volumes:
+      - web-data:/usr/share/nginx/html
+
+networks:
+  compose-network:
+    driver: bridge
+
+volumes:
+  web-data:
